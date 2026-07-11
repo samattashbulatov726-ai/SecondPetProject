@@ -49,11 +49,11 @@ else:
             ]
         )
         prediction = model.predict(input_data)[0]
-        probilities = model.predict.proba(input_data)[0]
+        probabilities = model.predict_proba(input_data)[0]
 
         st.markdown("----")
         st.subheader("Прогноз нейросети:")
         if prediction == 1:
-          print(f'Победит **Команда хозяев** (Вероятность:{probilities[1]:.2%})')
+          st.success(f'Победит **Команда хозяев** (Вероятность:{probabilities[1]:.2%})')
         else:
-          print(f'Победит **Команда гостей** (Вероятность:{probilities[0]:.2%})')
+          st.success(f'Победит **Команда гостей** (Вероятность:{probabilities[0]:.2%})')
